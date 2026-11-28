@@ -16,12 +16,18 @@
   "searchAuthor": ".uploader .name@text",
   "searchDescription": ".thumb-under .metadata@text",
   "searchResult": ".thumb-under p a@href",
-  "enableDiscover": false,
+  "enableDiscover": true,
+  "discoverUrl": "排行榜::本月精选::/best",
+  "discoverList": ".mozaique .thumb-block.video",
+  "discoverName": ".thumb-under a.title@text",
+  "discoverCover": ".thumb-inside img@data-src",
+  "discoverAuthor": ".uploader .name@text",
+  "discoverDescription": ".thumb-under .metadata@text",
+  "discoverResult": ".thumb-under a.title@href",
   "enableMultiRoads": false,
   "chapterUrl": "",
   "chapterList": "html",
   "chapterName": "title@text",
   "chapterResult": "@js:lastResult || baseUrl || host",
-  "contentUrl": "@js:\n({\n  url: lastResult || baseUrl,\n  headers: {\n    Referer: host,\n    Origin: host,\n    \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"\n  }\n})",
-  "contentItems": "@js:\n(() => {\n  const hlsMatch = result.match(/html5player\\.setVideoHLS\\('([^']+)'/);\n  const highMatch = result.match(/html5player\\.setVideoUrlHigh\\('([^']+)'/);\n  const lowMatch = result.match(/html5player\\.setVideoUrlLow\\('([^']+)'/);\n  const resources = [];\n  const headers = {\n    Referer: host,\n    Origin: host,\n    \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"\n  };\n\n  if (highMatch) {\n    resources.push({ url: highMatch[1], headers, format: \"mp4\", qualityHeight: 360, variant: \"xnxx-360p\" });\n  }\n  if (lowMatch) {\n    resources.push({ url: lowMatch[1], headers, format: \"mp4\", qualityHeight: 240, variant: \"xnxx-240p\" });\n  }\n  if (hlsMatch) {\n    resources.push({ url: hlsMatch[1], headers, format: \"hls\", variant: \"xnxx-hls\" });\n  }\n\n  return resources;\n})()"
+  "contentItems": "@js:\n(() => {\n  const hlsMatch = result.match(/html5player\\.setVideoHLS\\('([^']+)'/);\n  const highMatch = result.match(/html5player\\.setVideoUrlHigh\\('([^']+)'/);\n  const lowMatch = result.match(/html5player\\.setVideoUrlLow\\('([^']+)'/);\n  const urls = [];\n\n  if (highMatch) urls.push(highMatch[1]);\n  if (lowMatch) urls.push(lowMatch[1]);\n  if (urls.length > 0) return urls;\n  return hlsMatch ? [hlsMatch[1]] : [];\n})()"
 }
