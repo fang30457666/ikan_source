@@ -28,6 +28,6 @@
   "chapterUrl": "",
   "chapterList": "html",
   "chapterName": "title@text",
-  "chapterResult": "@js:lastResult || baseUrl || host",
-  "contentItems": "@js:\n(() => {\n  const hlsMatch = result.match(/html5player\\.setVideoHLS\\('([^']+)'/);\n  const highMatch = result.match(/html5player\\.setVideoUrlHigh\\('([^']+)'/);\n  const lowMatch = result.match(/html5player\\.setVideoUrlLow\\('([^']+)'/);\n  const urls = [];\n\n  if (highMatch) urls.push(highMatch[1]);\n  if (lowMatch) urls.push(lowMatch[1]);\n  if (urls.length > 0) return urls;\n  return hlsMatch ? [hlsMatch[1]] : [];\n})()"
+  "chapterResult": "@js:baseUrl || lastResult",
+  "contentItems": "@js:\n(() => {\n  const high = result.match(/html5player\\.setVideoUrlHigh\\('([^']+)'/);\n  if (high) return high[1];\n  const low = result.match(/html5player\\.setVideoUrlLow\\('([^']+)'/);\n  if (low) return low[1];\n  const hls = result.match(/html5player\\.setVideoHLS\\('([^']+)'/);\n  return hls ? hls[1] : \"\";\n})()"
 }
